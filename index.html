@@ -340,7 +340,7 @@
      * DOMAIN LOCK (Prevents unauthorized copy-paste hosting)
      *************************************************************************/
     (function () {
-      const allowedHosts = ['vishal-pg-1.vercel.app', 'localhost', '127.0.0.1', ''];
+      const allowedHosts = ['vishal-spl-tournament.vercel.app', 'vishal-pg-1.vercel.app', 'localhost', '127.0.0.1', ''];
       const host = window.location.hostname || '';
       if (host && !allowedHosts.includes(host) && !host.endsWith('.googleusercontent.com')) {
         document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif;color:#fff;background:#0d1117;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;"><h2>Unauthorized Copy</h2><p style="color:#8b949e;margin-top:8px;">Licensed to Vishal Mohite • SPL Live Scorer</p></div>';
