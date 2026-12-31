@@ -461,8 +461,13 @@
      *************************************************************************/
     (function () {
       const allowedHosts = ['vishal-spl-tournament.vercel.app', 'vishal-pg-1.vercel.app', 'localhost', '127.0.0.1', ''];
-      const host = window.location.hostname || '';
-      if (host && !allowedHosts.includes(host) && !host.endsWith('.googleusercontent.com')) {
+      const host = (window.location.hostname || '').toLowerCase();
+      // Allow this Vercel project's generated Preview/branch deployment domains only.
+      // Do not allow every *.vercel.app host: that would weaken the domain lock.
+      const isAuthorizedVercelPreview =
+        host.startsWith('vishal-spl-tournament-') &&
+        host.endsWith('-vishalmohite10-9140s-projects.vercel.app');
+      if (host && !allowedHosts.includes(host) && !isAuthorizedVercelPreview && !host.endsWith('.googleusercontent.com')) {
         document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif;color:#fff;background:#0d1117;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;"><h2>Unauthorized Copy</h2><p style="color:#8b949e;margin-top:8px;">Licensed to Vishal Mohite • SPL Live Scorer</p></div>';
         throw new Error('Unauthorized domain');
       }
